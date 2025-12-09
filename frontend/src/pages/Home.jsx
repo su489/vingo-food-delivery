@@ -1,0 +1,26 @@
+import React from 'react'
+import UserDashboard from '../components/userDashboard'
+import DeliveryBoy from '../components/DeliveryBoy'
+import OwnerDashboard from '../components/OwnerDashboard'
+import { useSelector } from 'react-redux'
+
+
+const Home = () => {
+  const { userData } = useSelector(state => state.user)
+
+  return (
+    <div className="w-[100vw] min-h-[100vh] pt-[100px] bg-[#fff9f6] flex flex-col items-center">
+      {/* Nav Bar */}
+      
+
+      {/* Body */}
+  
+        {userData.role === "user" && <UserDashboard />}
+        {userData.role === "owner" && <OwnerDashboard />}
+        {userData.role === "deliveryBoy" && <DeliveryBoy />}
+    
+    </div>
+  )
+}
+
+export default Home
