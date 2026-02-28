@@ -5,12 +5,14 @@ import { FaRegEyeSlash } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
 import { useNavigate } from 'react-router-dom'
 import axios from "axios"
-import { serverUrl } from '../App';
+import serverUrl from '../config/api';
 import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import { auth } from '../../firebase';
 import { ClipLoader } from "react-spinners"
 import { setUserData } from '../redux/userSlice';
 import { useDispatch } from 'react-redux';
+import { useSelector } from 'react-redux';
+
 
 
 
@@ -30,19 +32,27 @@ const SignUp = () => {
   const [role, setRole] = useState("user")
   const [loading, setLoading] = useState(false)
   const [err, setErr] = useState("")
-  
+ 
 
   const dispatch = useDispatch()
 
+        const userData = useSelector((state) => state.user.userData);
+      console.log("USERDATA REDUX:", userData);
 
   const handleSignUp = async () => {
     setLoading(true)
     try {
+
       const result = await axios.post(`${serverUrl}/api/auth/signup`,
         { fullName, email, password, mobile, role },
         { withCredentials: true });
-      dispatch(setUserData(result?.data))
+        console.log("API RESPONSE:", result.data);
+       dispatch(setUserData(result?.data))
       navigate("/")
+        console.log("SERVER URL:", serverUrl);  // 👈 YAHAN
+         console.log("Signup clicked");          // 👈 extra confirm
+
+     
       console.log(result)
       setErr("")
       setLoading(false)
@@ -50,6 +60,8 @@ const SignUp = () => {
       setErr(error?.response?.data?.message)
     }
   }
+
+
 
 
 
@@ -133,7 +145,9 @@ const SignUp = () => {
           <label htmlFor='fUllName' className=' block text-gray-600  font-medium mb-1'>Role</label>
           <div className='flex gap-2 '>
             {["user", "owner", "deliveryBoy"].map((r) => (
+             
               <button className='flex-1 border rounded-lg px-3 py-2 text-center font-medium transition-colors'
+               key={r}
                 onClick={() => setRole(r)}
                 style={role == r ?
                   { backgroundColor: primaryColor, color: "white" } :
@@ -145,10 +159,11 @@ const SignUp = () => {
           </div>
         </div>
 
-        <button className={`w-full font-semibold py-2 rounded-lg px-4 transition duration-200 bg-[#ff4d2d]
+        <button 
+         type="button" 
+        className={`w-full font-semibold py-2 rounded-lg px-4 transition duration-200 bg-[#ff4d2d]
          text-white hover:bg-[#64323] cursor-pointer`} onClick={handleSignUp} disabled={loading}>
           {loading ? <ClipLoader size={20} color='white' /> : "Sign Up"}
-
         </button>
         {err && <p className='text-red-500 text-center my-[10px]'>*{err}</p>}
 
@@ -159,6 +174,8 @@ const SignUp = () => {
         </button>
         <p className='text-center mt-4 cursor-pointer' 
         onClick={() => navigate('/signin')}> Already have an account ?<span className='text-[#ff4d2d]'>Sign In</span></p>
+
+
 
       </div>
     </div>

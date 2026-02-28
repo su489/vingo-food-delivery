@@ -5,7 +5,7 @@ import Nav from './Nav'
 import { useSelector } from 'react-redux'
 import { useEffect } from 'react'
 import axios from 'axios'
-import { serverUrl } from '../App'
+import serverUrl from '../config/api';
 import DeliveryBoyTracking from './DeliveryBoyTracking'
 import { ResponsiveContainer } from 'recharts'
 import { BarChart } from 'recharts'

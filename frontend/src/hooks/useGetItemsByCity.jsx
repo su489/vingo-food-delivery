@@ -1,7 +1,7 @@
 import axios from 'axios'
 import { useDispatch } from 'react-redux'
 import { useEffect } from 'react'
-import { serverUrl } from "../App"
+import serverUrl from '../config/api'
 import { setItemsInMyCity, setUserData } from '../redux/userSlice'
 import { useSelector } from 'react-redux'
 

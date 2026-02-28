@@ -3,7 +3,7 @@ import { useState } from 'react';
 import axios from "axios"
 import { IoArrowBack } from "react-icons/io5";
 import { useNavigate } from 'react-router-dom';
-import { serverUrl } from "../App"
+import serverUrl from '../config/api';
 import { ClipLoader } from 'react-spinners';
 
 

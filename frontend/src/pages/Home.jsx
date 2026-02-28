@@ -1,7 +1,7 @@
 import React from 'react'
-import UserDashboard from '../components/userDashboard'
+import UserDashboard from '../components/UserDashboard'
 import DeliveryBoy from '../components/DeliveryBoy'
-import OwnerDashboard from '../components/OwnerDashboard'
+import OwnerDashboard from '../components/ownerDashboard'
 import { useSelector } from 'react-redux'
 
 

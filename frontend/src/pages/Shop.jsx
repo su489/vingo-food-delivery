@@ -1,7 +1,7 @@
 import React from 'react'
 import { useState } from 'react'
 import axios from "axios"
-import { serverUrl } from '../App'
+import serverUrl from '../config/api'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useEffect } from 'react'
 import { FaStore } from "react-icons/fa6"
@@ -24,12 +24,10 @@ const Shop = () => {
                 { withCredentials: true })
             setShop(result?.data?.shop)
             setItems(result?.data?.items)
-
         } catch (error) {
             console.log("Error fetching shop:", error);
         }
     }
-
     useEffect(() => {
         if (!shopId) return;
         handleShop()

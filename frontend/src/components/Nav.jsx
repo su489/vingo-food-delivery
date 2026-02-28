@@ -6,7 +6,7 @@ import { FiShoppingCart } from "react-icons/fi"
 import { useDispatch, useSelector } from 'react-redux';
 import { RxCross2 } from "react-icons/rx"
 import { setSearchItems, setUserData } from '../redux/userSlice';
-import { serverUrl } from '../App';
+import serverUrl from '../config/api';
 import { FaPlus } from "react-icons/fa6"
 import { TbReceipt2 } from "react-icons/tb"
 import { useNavigate } from 'react-router-dom';

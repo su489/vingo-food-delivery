@@ -5,7 +5,7 @@ import axios from "axios"
 import { useDispatch } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
 import { setMyShopData } from '../redux/ownerSlice'
-import { serverUrl } from '../App'
+import serverUrl from '../config/api'
 
 const OwnerItemCart = ({ data }) => {
     const navigate = useNavigate()

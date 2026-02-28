@@ -4,7 +4,7 @@ import { useDispatch } from 'react-redux'
 import { useSelector } from 'react-redux'
 import { setMyShopData } from '../redux/ownerSlice'
 import axios from "axios"
-import { serverUrl } from '../App'
+import serverUrl from '../config/api'
 import { IoIosArrowRoundBack } from 'react-icons/io'
 import { useNavigate } from 'react-router-dom'
 import { useEffect } from 'react'

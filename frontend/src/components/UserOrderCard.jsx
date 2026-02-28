@@ -1,7 +1,7 @@
 import React from 'react'
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { serverUrl } from '../App';
+import serverUrl from '../config/api';
 
 const UserOrderCard = ({ data }) => {
 

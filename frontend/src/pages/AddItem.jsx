@@ -5,7 +5,7 @@ import { useSelector } from 'react-redux'
 import { setMyShopData } from '../redux/ownerSlice'
 import { IoIosArrowRoundBack } from 'react-icons/io'
 import axios from "axios"
-import { serverUrl } from '../App'
+import serverUrl from '../config/api'
 import { ClipLoader } from 'react-spinners'
 import { useNavigate } from 'react-router-dom'
 

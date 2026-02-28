@@ -19,6 +19,7 @@ const userSlice = createSlice({
     },
     reducers: {
         setUserData: (state, action) => {
+              console.log("🔥 Redux payload:", action.payload);
             state.userData = action.payload
         },
         setCurrentCity: (state, action) => {

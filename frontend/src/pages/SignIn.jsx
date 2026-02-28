@@ -4,7 +4,7 @@ import { useDispatch } from 'react-redux';
 import { FaRegEye } from "react-icons/fa";
 import { FaRegEyeSlash } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
-import { serverUrl } from '../App';
+import serverUrl from '../config/api';
 import axios from "axios"
 import { useNavigate } from 'react-router-dom';
 import { GoogleAuthProvider } from 'firebase/auth';
@@ -45,11 +45,11 @@ const SignIn = () => {
         { email, password },
         { withCredentials: true }
       );
-      dispatch(setUserData(res.data))
+      dispatch(setUserData(res?.data))
   // <-- YEH LINE ADD KARO BHAI
       setErr("")
     } catch (err) {
-      setErr(err.response.data.message)
+      setErr(err?.response?.data?.message)
     } finally {
       setLoading(false)
     }

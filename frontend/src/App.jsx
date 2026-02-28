@@ -26,13 +26,15 @@ import { setSocket } from './redux/userSlice'
 import { io } from "socket.io-client";
 
 
+import serverUrl from './config/api'
 
 
 
 
-export const serverUrl = "http://localhost:8000"
+
+
+
 const App = () => {
-
   const { userData } = useSelector(state => state.user)
   const dispatch = useDispatch()
 

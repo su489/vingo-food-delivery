@@ -16,7 +16,7 @@ const deliveryBoyIcon = new L.Icon({
 const customerIcon = new L.Icon({
     iconUrl: home,
     iconSize: [40, 40],
-    iconAnchor: [20, 40]
+    iconAnchor: [20, 40] 
 })
 
 const DeliveryBoyTracking = ({ data }) => {

@@ -13,6 +13,7 @@ export const createEditShop = async (req, res) => {
             image = await uploadOnCloudinary(req.file.path)
         }
         let shop = await Shop.findOne({ owner: req.userId })
+    
         if (!shop) {
             shop = await Shop.create({
                 name, city, state, address, image, owner: req.userId

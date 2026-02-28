@@ -3,7 +3,7 @@ import { setMyOrders } from "../redux/userSlice"
 import { useSelector } from "react-redux"
 import { useEffect } from "react"
 import axios from "axios"
-import { serverUrl } from "../App"
+import serverUrl from "../config/api"
 
 
 

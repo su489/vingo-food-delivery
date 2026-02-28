@@ -1,14 +1,14 @@
 import { configureStore } from "@reduxjs/toolkit"
-import userSlice from "./userSlice.js"
-import ownerSlice from "./ownerSlice.js"
-import mapSlice from "./mapSlice.js"
+import userSlice from "./userSlice"
+import ownerSlice from "./ownerSlice"
+import mapSlice from "./mapSlice"
 
-
-
-export  const store = configureStore({
-    reducer:{
-        user:userSlice,
-        owner:ownerSlice,
-        map:mapSlice,
-    }
+const store = configureStore({
+  reducer: {
+    user: userSlice,
+    owner: ownerSlice,
+    map: mapSlice,
+  }
 })
+
+export default store;

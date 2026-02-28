@@ -17,8 +17,9 @@ import { MdDeliveryDining } from "react-icons/md"
 import { setAddress } from '../redux/mapSlice'
 import { FaMobileScreenButton } from 'react-icons/fa6'
 import { FaCreditCard } from 'react-icons/fa'
-import { serverUrl } from '../App'
+import serverUrl from '../config/api'
 import { addMyOrder } from '../redux/userSlice'
+
 
 
 

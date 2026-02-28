@@ -3,39 +3,43 @@ import { sendOtpMail } from "../utils/mail.js";
 import genToken from "../utils/token.js"
 import bcrypt from "bcryptjs"
 
-
-
 export const signUp = async (req, res) => {
   try {
     const { fullName, email, password, mobile, role } = req.body;
 
     let user = await User.findOne({ email });
-    if (user) return res.status(400).json({ message: "User already exist" });
+    if (user) {
+      return res.status(400).json({ message: "User already exist" });
+    }
 
-    if (password.length < 6)
+    if (password.length < 6) {
       return res.status(400).json({ message: "Password must be at least 6 characters" });
+    }
 
-    if (mobile.length < 10)
+    if (mobile.length < 10) {
       return res.status(400).json({ message: "Mobile no must be at least 10 digits" });
+    }
 
     const hashedPassword = await bcrypt.hash(password, 10);
+
     user = await User.create({
       fullName,
       email,
       role,
       mobile,
-      password: hashedPassword
+      password: hashedPassword,
     });
+
     const token = await genToken(user._id);
     res.cookie("token", token, {
-      secure: false,
-      sameSite: "strict",
+      httpOnly: false,
+      secure: false,        // localhost
+      sameSite: "lax",      // 🔥 FIX
       maxAge: 7 * 24 * 60 * 60 * 1000,
-      httpOnly: true
     });
+
     return res.status(201).json(user);
   } catch (error) {
-    console.error(error); // <-- Console me bhi log karo
     return res.status(500).json({ message: `sign up error: ${error.message}` });
   }
 };
@@ -56,8 +60,8 @@ export const signIn = async (req, res) => {
     }
     const token = await genToken(user._id)
     res.cookie("token", token, {
-      secure: false,
-      sameSite: "Strict",
+      secure: false,          // dev me false
+      sameSite: "Lax",        // ✅ Strict nahi
       maxAge: 7 * 24 * 60 * 60 * 1000,
       httpOnly: true
     })
@@ -131,7 +135,7 @@ export const resetPassword = async (req, res) => {
   try {
     const { email, newPassword } = req.body
     const user = await User.findOne({ email })
-  if (!user || !user.isOtpVerified) {
+    if (!user || !user.isOtpVerified) {
       return res.status(400).json({ message: "otp verification required" })
     }
     const hashedPassword = await bcrypt.hash(newPassword, 10)

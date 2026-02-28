@@ -6,7 +6,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { IoIosArrowRoundBack } from 'react-icons/io'
 import { FaUtensils } from "react-icons/fa"
 import { setMyShopData } from '../redux/ownerSlice'
-import { serverUrl } from '../App'
+import serverUrl from '../config/api'
 import { ClipLoader } from 'react-spinners'
 
 

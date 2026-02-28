@@ -3,7 +3,7 @@ import { useState } from 'react'
 import axios from 'axios'
 import { MdPhone } from "react-icons/md"
 
-import { serverUrl } from "../App"
+import serverUrl from '../config/api'
 import { updateOrdersStatus } from '../redux/userSlice'
 import { useDispatch } from 'react-redux'
 
@@ -23,7 +23,6 @@ const OwnerOrderCard = ({ data }) => {
       dispatch(updateOrdersStatus({ orderId, shopId, status }))
       console.log(result?.data)
       setAvailableBoys(result?.data?.availableBoys)
-
     } catch (error) {
       if (error.response) {
         console.error("❌ Server Error:", error.response.data);
@@ -31,9 +30,6 @@ const OwnerOrderCard = ({ data }) => {
       }
     }
   }
-
-
-
   return (
     <div className="bg-white rounded-lg shadow p-4 space-y-4">
       <div>

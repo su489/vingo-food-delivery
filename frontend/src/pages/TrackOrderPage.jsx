@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { serverUrl } from '../App'
+import serverUrl from '../config/api'
 import axios from 'axios'
 import { IoIosArrowRoundBack } from 'react-icons/io'
 import DeliveryBoyTracking from '../components/DeliveryBoyTracking'
@@ -15,6 +15,8 @@ const { orderId } = useParams()
   const { socket } = useSelector(state => state.user)
   const [currentOrder, setCurrentOrder] = useState()
   const [liveLocations, setLiveLocations] = useState({})
+  
+
   
 
   const handleGetOrder = async () => {
